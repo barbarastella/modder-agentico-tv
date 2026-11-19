@@ -13,3 +13,10 @@ Este repositório acompanha a idealização e implementação do trabalho final 
 5. **Observações**: Pretendo anotar o tempo gasto quando o agente sugerir comandos que a TV recusa por falta de permissões. O registro estará na seção `Registros` deste README.md, informando o que precisei buscar manualmente sobre o sistema para corrigir as alucinações, caso aconteçam. 
 
 6. **Riscos**: O sistema pode impedir o acesso e a alteração do launcher como medida de segurança, podendo ser necessário que o agente busque formas de contornar as barreiras. Isso pode gerar bloqueios, exigindo hard reset da TV.
+
+## 📒 Registros
+Cada sessão de trabalho tem um arquivo próprio em [`registros/`](registros/), com data, previsões feitas antes de cada teste e resultados obtidos depois (em commits separados, para preservar a linha do tempo).
+
+| Data | Sessão |
+|------|--------|
+| 2026-11-19 | [01 — Planejamento inicial](registros/2026-11-19-sessao-01-planejamento.md) |
