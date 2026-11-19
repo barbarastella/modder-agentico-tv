@@ -27,7 +27,8 @@ Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mens
 | ------------------------------------------------------------------------------ | -------: | ----------------------------: | -----------: | ------------: |
 | Leitura do enunciado, confirmação do registro, criação desta pasta             |        9 |                     ~30,6 mil |     ~470 mil |      ~7,8 mil |
 | Critério de sessões, estimativa de gasto, dados da TV, assinatura e `/compact` |        4 |                        ~4 mil |     ~255 mil |      ~4,9 mil |
-| **Total da sessão até aqui**                                                   |   **13** |                 **~34,6 mil** | **~725 mil** | **~12,6 mil** |
+| Ativação da depuração, previsão e primeira conexão ADB (nova conversa)         |       11 |                     ~24,4 mil |     ~530 mil |      ~5,3 mil |
+| **Total do dia**                                                               |   **24** |                   **~59 mil** | **~1,26 M** | **~17,9 mil** |
 
 ## Estimativa de gasto (teto de referência)
 
@@ -92,10 +93,18 @@ Resultado esperado:
 - A porta **5555** responde só com a Depuração USB ligada, sem precisar de cabo nem de `adb tcpip`.
 - Na primeira conexão, a TV mostra o aviso **"Permitir depuração?"**. Até ele ser aceito, `adb devices` mostra `unauthorized`. Depois, mostra `device`.
 
+### Resultado (depois do teste)
+
+- Depuração USB ativada pela usuária. O IP da TV na rede local foi obtido (não fica registrado).
+- **Menus:** bateram "mais ou menos". O caminho geral estava certo, mas **o item "Versão" não existia** com esse nome. **Previsão parcialmente errada.**
+- **Opção de rede:** não havia depuração pela rede nem sem fio. As únicas opções parecidas eram "Certificação de display sem fio" e "Ativar registro detalhado de Wi-Fi", que não têm relação com ADB. **Confirma a ressalva da previsão.**
+- **Primeira conexão:** `adb connect <IP>:5555` respondeu `failed to authenticate`, e `adb devices` mostrou `unauthorized`. **Previsão confirmada.**
+- **Depois de aceitar o aviso na TV** (com "Sempre permitir deste computador"): `adb devices -l` mostrou `device product:C06_2K_GB model:Smart_TV device:C06`, e `getprop ro.build.version.release` retornou `11`. **Previsão confirmada:** a porta 5555 funcionou só com a Depuração USB ligada, sem cabo nem `adb tcpip`.
+
 ## Próximos passos
 
 - ~~Definir o teto de gasto.~~ Feito: ver "Estimativa de gasto".
-- ~~Ativar a depuração na TV (Opções do desenvolvedor).~~ Feito: ver a etapa acima.
+- ~~Ativar a depuração na TV (Opções do desenvolvedor).~~ Feito: ver a etapa acima. A conexão ADB pela rede está funcionando.
 - O agente registra a previsão do script de diagnóstico (comandos e resultado esperado), e eu commito.
 - Rodar o diagnóstico para descobrir o modelo exato, a RAM, o armazenamento livre, os pacotes instalados e o launcher ativo.
 - O agente propõe as abordagens para a troca do launcher, e eu escolho uma.
