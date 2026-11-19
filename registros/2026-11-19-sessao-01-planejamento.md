@@ -23,17 +23,18 @@ Um arquivo por **dia de trabalho**, para que a data do arquivo bata com a dos co
 
 Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mensagem do modelo).
 
-| Atividade | Chamadas | Entrada (nova + cache criado) | Cache lido | Saída |
-|-----------|---------:|------------------------------:|-----------:|------:|
-| Leitura do enunciado, confirmação do registro, criação desta pasta | 9 | ~30,6 mil | ~470 mil | ~7,8 mil |
-| Critério de sessões, estimativa de gasto, dados da TV, assinatura e `/compact` | 4 | ~4 mil | ~255 mil | ~4,9 mil |
-| **Total da sessão até aqui** | **13** | **~34,6 mil** | **~725 mil** | **~12,6 mil** |
+| Atividade                                                                      | Chamadas | Entrada (nova + cache criado) |   Cache lido |         Saída |
+| ------------------------------------------------------------------------------ | -------: | ----------------------------: | -----------: | ------------: |
+| Leitura do enunciado, confirmação do registro, criação desta pasta             |        9 |                     ~30,6 mil |     ~470 mil |      ~7,8 mil |
+| Critério de sessões, estimativa de gasto, dados da TV, assinatura e `/compact` |        4 |                        ~4 mil |     ~255 mil |      ~4,9 mil |
+| **Total da sessão até aqui**                                                   |   **13** |                 **~34,6 mil** | **~725 mil** | **~12,6 mil** |
 
 ## Estimativa de gasto (teto de referência)
 
 O teto é uma referência para conferir depois se a estimativa se confirmou. Passar dele não é problema, mas fica registrado.
 
 Estimativa do agente para o projeto inteiro (launcher + APK + registros):
+
 - **~8 a 12 sessões** de trabalho, com 30 a 60 chamadas ao modelo cada;
 - **~25 a 40 milhões de tokens lidos do cache** (o contexto é relido a cada chamada, por isso é o maior número);
 - **~1,5 a 2,5 milhões de tokens de entrada nova**;
@@ -76,10 +77,25 @@ Estimativa do agente para o projeto inteiro (launcher + APK + registros):
 - **Refeito:** nada até agora.
 - **Não delegado:** a decisão sobre o formato do registro e a coleta das informações da TV (feita por mim no aparelho).
 
+## Etapa: ativação da depuração e primeira conexão ADB
+
+### Previsão do agente (antes do teste)
+
+Caminho sugerido para a TCL com Android TV 11:
+
+1. Configurações → Preferências do dispositivo → Sobre → clicar 7 vezes em **Versão/Build** para liberar as Opções do desenvolvedor.
+2. Preferências do dispositivo → Opções do desenvolvedor → ligar **Depuração USB**. Se existir "Depuração de rede/ADB pela rede/Depuração sem fio", ligar também. Em muitas TCLs essa opção não existe.
+3. Do notebook: `adb connect <IP>:5555` seguido de `adb devices`.
+
+Resultado esperado:
+
+- A porta **5555** responde só com a Depuração USB ligada, sem precisar de cabo nem de `adb tcpip`.
+- Na primeira conexão, a TV mostra o aviso **"Permitir depuração?"**. Até ele ser aceito, `adb devices` mostra `unauthorized`. Depois, mostra `device`.
+
 ## Próximos passos
 
 - ~~Definir o teto de gasto.~~ Feito: ver "Estimativa de gasto".
-- Ativar a depuração na TV (Opções do desenvolvedor).
+- ~~Ativar a depuração na TV (Opções do desenvolvedor).~~ Feito: ver a etapa acima.
 - O agente registra a previsão do script de diagnóstico (comandos e resultado esperado), e eu commito.
 - Rodar o diagnóstico para descobrir o modelo exato, a RAM, o armazenamento livre, os pacotes instalados e o launcher ativo.
 - O agente propõe as abordagens para a troca do launcher, e eu escolho uma.
