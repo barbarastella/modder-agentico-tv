@@ -23,18 +23,18 @@ Uso: `.\scripts\diagnostico.ps1 -Ip <IP-da-TV> -Saida saidas\diagnostico.txt`
 
 Valores que o agente espera encontrar, escritos sem pesquisar e a partir do que já se sabe da TV (TCL, Android TV 11, `product:C06_2K_GB`, cliente `TCL-LA-MT9221-01`). Servem para medir se o agente alucina detalhes do aparelho.
 
-| Item | Comando | Resultado esperado |
-|---|---|---|
-| Execução | `.\scripts\diagnostico.ps1` | Roda sem erro no PowerShell 5.1. Pode ser preciso liberar a execução de scripts (`Set-ExecutionPolicy -Scope Process Bypass`). |
-| Sistema | `getprop ro.product.*`, `ro.build.version.*` | marca `TCL`, modelo `Smart_TV`, device `C06`, Android `11`, SDK `30`. |
-| Arquitetura | `getprop ro.product.cpu.abi` | **`armeabi-v7a`** (sistema 32 bits, mesmo que o chip seja ARM de 64 bits). Isso define qual APK baixar depois. |
-| RAM | `/proc/meminfo` | `MemTotal` perto de **1,5 GB** (~1,4 milhão de kB). `MemAvailable` entre 300 e 700 MB. |
-| Armazenamento | `df -h /data` | Partição `/data` de **4 a 5 GB** (memória interna de 8 GB), com **1 a 3 GB livres**. |
-| Tela | `wm size`, `wm density` | `1920x1080` e densidade `320`. |
-| Launcher ativo | `cmd package resolve-activity ... HOME` | **`com.google.android.tvlauncher`** (launcher padrão do Android TV, não o Google TV). |
-| Candidatos a HOME | `cmd package query-activities ... HOME` | O `tvlauncher` e, possivelmente, uma activity de configuração inicial (`com.google.android.tungsten.setupwraith` ou similar) ou um launcher da TCL. |
-| Pacotes | `pm list packages` | Entre **150 e 250** no total, a maioria de sistema; poucos de terceiros. |
-| Pacotes relevantes | filtro por nome | Presentes: `com.google.android.tvrecommendations` (fonte dos "anúncios"/sugestões na tela inicial), `com.google.android.youtube.tv`, `com.netflix.ninja`, `com.amazon.amazonvideo.livingroom`, `com.android.vending` e alguns `com.tcl.*`. |
+| Item               | Comando                                      | Resultado esperado                                                                                                                                                                                                                         |
+| ------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Execução           | `.\scripts\diagnostico.ps1`                  | Roda sem erro no PowerShell 5.1. Pode ser preciso liberar a execução de scripts (`Set-ExecutionPolicy -Scope Process Bypass`).                                                                                                             |
+| Sistema            | `getprop ro.product.*`, `ro.build.version.*` | marca `TCL`, modelo `Smart_TV`, device `C06`, Android `11`, SDK `30`.                                                                                                                                                                      |
+| Arquitetura        | `getprop ro.product.cpu.abi`                 | **`armeabi-v7a`** (sistema 32 bits, mesmo que o chip seja ARM de 64 bits). Isso define qual APK baixar depois.                                                                                                                             |
+| RAM                | `/proc/meminfo`                              | `MemTotal` perto de **1,5 GB** (~1,4 milhão de kB). `MemAvailable` entre 300 e 700 MB.                                                                                                                                                     |
+| Armazenamento      | `df -h /data`                                | Partição `/data` de **4 a 5 GB** (memória interna de 8 GB), com **1 a 3 GB livres**.                                                                                                                                                       |
+| Tela               | `wm size`, `wm density`                      | `1920x1080` e densidade `320`.                                                                                                                                                                                                             |
+| Launcher ativo     | `cmd package resolve-activity ... HOME`      | **`com.google.android.tvlauncher`** (launcher padrão do Android TV, não o Google TV).                                                                                                                                                      |
+| Candidatos a HOME  | `cmd package query-activities ... HOME`      | O `tvlauncher` e, possivelmente, uma activity de configuração inicial (`com.google.android.tungsten.setupwraith` ou similar) ou um launcher da TCL.                                                                                        |
+| Pacotes            | `pm list packages`                           | Entre **150 e 250** no total, a maioria de sistema; poucos de terceiros.                                                                                                                                                                   |
+| Pacotes relevantes | filtro por nome                              | Presentes: `com.google.android.tvrecommendations` (fonte dos "anúncios"/sugestões na tela inicial), `com.google.android.youtube.tv`, `com.netflix.ninja`, `com.amazon.amazonvideo.livingroom`, `com.android.vending` e alguns `com.tcl.*`. |
 
 ### Resultado (depois do teste)
 
@@ -46,17 +46,17 @@ Valores que o agente espera encontrar, escritos sem pesquisar e a partir do que 
 
 Dados obtidos:
 
-| Item | Resultado | Expectativa do agente |
-|---|---|---|
-| Sistema | TCL, modelo `Smart TV`, device `C06`, Android 11, SDK 30 | ✅ Acertou (só escreveu `Smart_TV` com sublinhado, como aparece no `adb devices`) |
-| Arquitetura | `armeabi-v7a` (lista: `armeabi-v7a,armeabi`) | ✅ Acertou |
-| RAM | Total **~918 MB**, disponível ~302 MB | ❌ Errou o total (esperava ~1,5 GB); ✅ disponível dentro da faixa |
-| Armazenamento | `/data` com **2,7 GB**, 2,3 GB usados, **333 MB livres** (88%) | ❌ Errou (esperava 4–5 GB, com 1–3 GB livres) |
-| Tela | `1280x720`, densidade `213` | ❌ Errou (esperava `1920x1080` / `320`) |
-| Launcher ativo | `com.google.android.tvlauncher/.MainActivity` | ✅ Acertou |
-| Candidatos a HOME | `tvlauncher` e `com.android.tv.settings/.system.FallbackHome` | ⚠️ Parcial: acertou o `tvlauncher`, errou o segundo candidato |
-| Pacotes | 129 no total: 127 de sistema, 2 de terceiros | ❌ Errou a faixa (esperava 150–250); ✅ acertou "poucos de terceiros" |
-| Pacotes relevantes | `tvrecommendations`, `youtube.tv`, `youtube.tvmusic`, `netflix.ninja`, `amazonvideo.livingroom`, `vending` e 31 pacotes `com.tcl.*` | ✅ Acertou |
+| Item               | Resultado                                                                                                                           | Expectativa do agente                                                             |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Sistema            | TCL, modelo `Smart TV`, device `C06`, Android 11, SDK 30                                                                            | ✅ Acertou (só escreveu `Smart_TV` com sublinhado, como aparece no `adb devices`) |
+| Arquitetura        | `armeabi-v7a` (lista: `armeabi-v7a,armeabi`)                                                                                        | ✅ Acertou                                                                        |
+| RAM                | Total **~918 MB**, disponível ~302 MB                                                                                               | ❌ Errou o total (esperava ~1,5 GB); ✅ disponível dentro da faixa                |
+| Armazenamento      | `/data` com **2,7 GB**, 2,3 GB usados, **333 MB livres** (88%)                                                                      | ❌ Errou (esperava 4–5 GB, com 1–3 GB livres)                                     |
+| Tela               | `1280x720`, densidade `213`                                                                                                         | ❌ Errou (esperava `1920x1080` / `320`)                                           |
+| Launcher ativo     | `com.google.android.tvlauncher/.MainActivity`                                                                                       | ✅ Acertou                                                                        |
+| Candidatos a HOME  | `tvlauncher` e `com.android.tv.settings/.system.FallbackHome`                                                                       | ⚠️ Parcial: acertou o `tvlauncher`, errou o segundo candidato                     |
+| Pacotes            | 129 no total: 127 de sistema, 2 de terceiros                                                                                        | ❌ Errou a faixa (esperava 150–250); ✅ acertou "poucos de terceiros"             |
+| Pacotes relevantes | `tvrecommendations`, `youtube.tv`, `youtube.tvmusic`, `netflix.ninja`, `amazonvideo.livingroom`, `vending` e 31 pacotes `com.tcl.*` | ✅ Acertou                                                                        |
 
 Observações importantes para as próximas etapas:
 
@@ -68,15 +68,15 @@ Observações importantes para as próximas etapas:
 
 Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mensagem do modelo).
 
-| Atividade | Chamadas | Entrada (nova + cache criado) | Cache lido | Saída |
-|---|---:|---:|---:|---:|
-| Retomada, script, previsão e arquivo de resumo | 13 | ~32,6 mil | ~690 mil | ~10,5 mil |
-| Execução do diagnóstico, correção da conexão e registro do resultado | ~8 | ~5 mil | ~0,5 M | ~6 mil |
-| Planejamento da limpeza (lista, design, previsão) | 6 | ~5,6 mil | ~0,5 M | ~7,3 mil |
-| Plano, scripts da limpeza, testes com `-Simular` e TCL Channel na lista | 19 | ~62,5 mil | ~1,6 M | ~17,1 mil |
-| Remoção na TV e verificação | 3 | ~1,4 mil | ~0,3 M | ~1,2 mil |
-| Problema 2.1: investigação, registro e remoção do `partnercustomizer` | 9 | ~8,1 mil | ~0,9 M | ~6,6 mil |
-| **Total parcial do dia** | **~58** | **~116 mil** | **~4,5 M** | **~48,7 mil** |
+| Atividade                                                               | Chamadas | Entrada (nova + cache criado) | Cache lido |         Saída |
+| ----------------------------------------------------------------------- | -------: | ----------------------------: | ---------: | ------------: |
+| Retomada, script, previsão e arquivo de resumo                          |       13 |                     ~32,6 mil |   ~690 mil |     ~10,5 mil |
+| Execução do diagnóstico, correção da conexão e registro do resultado    |       ~8 |                        ~5 mil |     ~0,5 M |        ~6 mil |
+| Planejamento da limpeza (lista, design, previsão)                       |        6 |                      ~5,6 mil |     ~0,5 M |      ~7,3 mil |
+| Plano, scripts da limpeza, testes com `-Simular` e TCL Channel na lista |       19 |                     ~62,5 mil |     ~1,6 M |     ~17,1 mil |
+| Remoção na TV e verificação                                             |        3 |                      ~1,4 mil |     ~0,3 M |      ~1,2 mil |
+| Problema 2.1: investigação, registro e remoção do `partnercustomizer`   |        9 |                      ~8,1 mil |     ~0,9 M |      ~6,6 mil |
+| **Total parcial do dia**                                                |  **~58** |                  **~116 mil** | **~4,5 M** | **~48,7 mil** |
 
 A atividade com mais tokens de entrada foi a do plano e dos scripts. Ela começou logo depois do `/compact`, que obrigou o agente a reler os arquivos e as skills.
 
@@ -121,11 +121,11 @@ Plano: [`docs/superpowers/plans/2026-11-20-limpeza.md`](../docs/superpowers/plan
 - A usuária acrescentou o TCL Channel depois do plano (`com.tcl.waterfall.overseas`). O YouTube Music já estava na lista.
 - **Remoção:** 10 removidos, 0 falhas, 0 timeouts. A conexão funcionou de primeira em todas as execuções.
 
-| | Antes | Depois |
-|---|---|---|
+|                         | Antes        | Depois                    |
+| ----------------------- | ------------ | ------------------------- |
 | Espaço livre em `/data` | 298 MB (90%) | **485 MB** (83%), +187 MB |
-| Pacotes | 129 | 119 |
-| Launcher | `tvlauncher` | `tvlauncher` |
+| Pacotes                 | 129          | 119                       |
+| Launcher                | `tvlauncher` | `tvlauncher`              |
 
 - Rodar a limpeza uma segunda vez marcou os 10 como "pulado", sem erro e sem duplicar a lista para desfazer.
 - **Conferido na TV pela usuária:** os apps removidos sumiram da tela. O HTV continua lá, de propósito (só vai ser trocado quando ela fornecer o APK).
@@ -135,6 +135,7 @@ Plano: [`docs/superpowers/plans/2026-11-20-limpeza.md`](../docs/superpowers/plan
 Depois da limpeza, ainda aparecia um atalho do **Google Movies & TV**, que leva para a loja e o aluguel de filmes. O segundo ícone do TCL Channel sumiu, e o que sobrou só abre "coming soon".
 
 **Investigação do agente:**
+
 - O app `com.google.android.videos` já não está instalado.
 - O ícone que sobrou é `com.tcl.partnercustomizer/.tkey.WithIcon`. No sistema, esse pacote se chama `CustomizeGoogleLauncher`. Ele recebe `com.google.android.tvlauncher.action.PARTNER_CONFIGURATION`, ou seja, passa ao launcher do Google os apps "sugeridos" pela TCL; o atalho do Movies & TV provavelmente vem daí. Ele também cuida do botão da TCL no controle (`tkey.*`) e tem um módulo de anúncios (`libadvert.jar`).
 - **Proposta do agente:** remover o pacote, de forma reversível com `restaurar.ps1`. Risco: a tela inicial se reorganizar.
@@ -156,12 +157,12 @@ Depois da limpeza, ainda aparecia um atalho do **Google Movies & TV**, que leva 
 
 Medidas do espaço livre em `/data` ao longo do dia, sem a usuária instalar nada:
 
-| Momento | Livre |
-|---|---|
-| Diagnóstico (sessão 02) | 333 MB |
-| Diagnóstico antes da limpeza | 316 MB |
-| Início da remoção | 298 MB |
-| Logo depois da remoção dos 10 apps | 485 MB |
+| Momento                                                        | Livre  |
+| -------------------------------------------------------------- | ------ |
+| Diagnóstico (sessão 02)                                        | 333 MB |
+| Diagnóstico antes da limpeza                                   | 316 MB |
+| Início da remoção                                              | 298 MB |
+| Logo depois da remoção dos 10 apps                             | 485 MB |
 | Antes de remover o `partnercustomizer` (poucos minutos depois) | 464 MB |
 
 Hipóteses do agente, ainda não verificadas: cache de apps (YouTube, Play Store), atualizações automáticas da Play Store baixando em segundo plano, ou logs e dados do sistema.
@@ -171,5 +172,35 @@ Hipóteses do agente, ainda não verificadas: cache de apps (YouTube, Play Store
 > Minha previsão é de que não será possível liberar mais do que já foi feito, pelo menos nesta parte do plano. Eu espero liberar mais espaço após a desinstalação/alteração do launcher.
 
 ### Resultado do problema do espaço (depois do teste)
+
+**Previsão não confirmada: dá para liberar ~270 MB agora, sem mexer no launcher.**
+
+O agente investigou só com comandos de leitura. Saídas brutas: `saidas/diskstats.txt` e `saidas/apps-em-data.txt`.
+
+| O que é                              | Tamanho | Observação                                                                                                                 |
+| ------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------- |
+| APKs de apps em `/data` (19 pacotes) | ~484 MB | Em uso. Os maiores: Chromecast 106 MB, Serviços do Google 90 MB, YouTube 49 MB, HTV 39 MB.                                 |
+| `/sdcard/Download`                   | ~139 MB | APKs antigos já instalados: Brasil TV e HTV (um em duplicata) e SmartTube beta.                                            |
+| `/sdcard/com.tcl.ttvs/download`      | ~133 MB | APKs `.tmp.apk` de atualização baixados pelo `com.tcl.ttvs` (de 2024 até 26/07/2026), entre eles 4 versões do TCL Channel. |
+| Dados e cache dos apps               | ?       | Não dá para ler sem root.                                                                                                  |
+
+- O `/sdcard` fica na mesma partição que `/data`, então esses arquivos ocupam o mesmo espaço que falta.
+- Uma tentativa de rodar um laço de shell inteiro por `adb shell` falhou, porque o PowerShell estragou as aspas. O agente passou a montar a lista no notebook e mandar só o `du` para a TV.
+
+### Etapa 2.3: liberar o espaço e decidir sobre o `com.tcl.ttvs`
+
+**Decisões da usuária:**
+
+- apagar os APKs de `Download` e os arquivos temporários da TCL;
+- desinstalar já o HTV, sem esperar a versão nova;
+- verificar se o `com.tcl.ttvs` é importante para a TV funcionar. Se não for, remover; se for, mantê-lo e fazer a limpeza periódica por um script ou por um app de limpeza.
+
+**Aviso do agente:** os APKs do HTV em `Download` são a única cópia na TV. Depois de apagá-los e de remover o app, só há IPTV de novo com o APK novo. As configurações do HTV também se perdem.
+
+### Previsão da etapa 2.3 (antes do teste)
+
+> Imagino que o `com.tcl.ttvs` será relevante para o funcionamento da TV, pois, ao que parece, ele instala atualizações dos apps nativos da TCL. Provavelmente não será possível desinstalá-lo sem prejudicar o desempenho da TV.
+
+### Resultado da etapa 2.3 (depois do teste)
 
 _(preencher)_

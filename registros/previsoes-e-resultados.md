@@ -32,4 +32,20 @@ Resumo de cada etapa: o que eu previ **antes** do teste e o que aconteceu **depo
 
 **Previsão:** Minha previsão é de que não será possível liberar mais do que já foi feito, pelo menos nesta parte do plano. Eu espero liberar mais espaço após a desinstalação/alteração do launcher.
 
+**Resultado:** A previsão não se confirmou: dá para liberar ~270 MB sem mexer no launcher. O agente investigou só com comandos de leitura e achou dois lugares com arquivos inúteis, ambos na mesma partição de `/data`:
+
+- ~139 MB de APKs antigos em `/sdcard/Download` (instaladores do HTV/Brasil TV, um deles duplicado, e o do SmartTube beta);
+- ~133 MB de APKs de atualização que o updater da TCL (`com.tcl.ttvs`) baixou e nunca apagou, alguns de 2024.
+
+O consumo de espaço ao longo do dia provavelmente vem desse updater.
+
+### 2.3. Liberar o espaço encontrado e decidir sobre o updater da TCL
+
+**Decisões:** apagar os APKs antigos e os arquivos temporários da TCL. Desinstalar já o HTV, sem esperar a versão nova. Verificar se o `com.tcl.ttvs` é importante para a TV funcionar:
+
+- se não for, remover;
+- se for, mantê-lo e fazer a limpeza periódica por um script ou por um app de limpeza.
+
+**Previsão:** Imagino que o `com.tcl.ttvs` será relevante para o funcionamento da TV, pois, ao que parece, ele instala atualizações dos apps nativos da TCL. Provavelmente não será possível desinstalá-lo sem prejudicar o desempenho da TV.
+
 **Resultado:** _(preencher depois do teste)_
