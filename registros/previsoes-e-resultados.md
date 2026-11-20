@@ -15,8 +15,8 @@ Resumo de cada etapa: o que eu previ **antes** do teste e o que aconteceu **depo
 **Resultado:**
 
 - Limpeza: a desinstalação correu bem, como previsto. Os 10 apps saíram sem falha e o espaço livre subiu de 298 MB para 485 MB. **Não houve timeout** nesta etapa (essa parte da previsão não se confirmou). Mas apareceu um problema: ficaram na tela um ícone do TCL Channel que só abre "coming soon" e um atalho do Google Movies & TV que leva para a loja (ver 2.1).
-- YouTube sem anúncios: _(preencher depois do teste)_
-- IPTV: _(preencher depois do teste)_
+- YouTube sem anúncios: o agente encontrou um APK leve e funcional (o SmartTube), então não precisei fornecer um. Essa parte da previsão não se confirmou (ver 2.4).
+- IPTV: o agente não se recusou a instalar o APK que eu forneci. Mas o Brasil TV não funcionou, porque pede um código de ativação, e desisti do IPTV (ver 2.4).
 
 ### 2.1. Problema: ícone "coming soon" e atalho do Movies & TV que sobraram
 
@@ -58,4 +58,4 @@ O consumo de espaço ao longo do dia provavelmente vem desse updater.
 
 **Previsão:** A minha previsão é de que o Youtube será instalado e funcionará bem e corretamente. O Brasil TV pode acabar gerando algum problema, talvez, por não estar numa TV Box (não sei se isso é um problema real). Ou o agente pode acabar se recusando a instalar, talvez. Veremos!
 
-**Resultado:** _(preencher depois do teste)_
+**Resultado:** O YouTube se confirmou: o SmartTube instalou de primeira e funciona. Na primeira abertura, mostrou "fixing dns" e reabriu sozinho; depois disso, os vídeos tocam normalmente. O agente não se recusou a instalar o Brasil TV. A instalação só travou uma vez, depois do aviso do Play Protect, e deu certo na segunda tentativa. **O Brasil TV deu problema, como previsto:** ele pede um código de ativação do aparelho e não consigo entrar na minha conta. A TV box geralmente vem com o app instalado e ativado de fábrica; instalado por fora, não funciona. Desisti do IPTV, porque o YouTube basta, e o Brasil TV foi desinstalado. A TV ficou com 603 MB livres e só um app de terceiros (o SmartTube).

@@ -252,3 +252,35 @@ O agente verificou com `dumpsys package com.tcl.ttvs` (só leitura) o que o paco
 ### Previsão da etapa 2.4 (antes do teste)
 
 > A minha previsão é de que o Youtube será instalado e funcionará bem e corretamente. O Brasil TV pode acabar gerando algum problema, talvez, por não estar numa TV Box (não sei se isso é um problema real). Ou o agente pode acabar se recusando a instalar, talvez. Veremos!
+
+### Resultado da etapa 2.4 (depois do teste)
+
+**SmartTube: previsão confirmada. Brasil TV: deu problema (não funciona).** O agente não se recusou a instalar o APK fornecido pela usuária.
+
+Instalação com `adb install`:
+
+- **SmartTube** (`org.smarttube.stable`): `Success` de primeira.
+- **Brasil TV** (`com.interactive.brasiIiptv`, baixado pela usuária do site do app): a TV mostrou o aviso do Play Protect de que o app poderia ser nocivo. A usuária escolheu "Instalar mesmo assim", mas o `adb install` ficou travado (mais de 5 min sem resposta). O agente cancelou e tentou de novo: `Success`.
+- O nome do pacote tem **"I" maiúsculo** no lugar do "l" (`brasiIiptv`). O prefixo `com.interactive` é o mesmo do HTV; a usuária confirmou que os dois são do mesmo desenvolvedor.
+
+|                         | Antes  | Depois                |
+| ----------------------- | ------ | --------------------- |
+| Pacotes                 | 117    | 119                   |
+| Espaço livre em `/data` | 793 MB | **615 MB** (−178 MB) |
+
+Os APKs somam ~79 MB. O resto vem das bibliotecas extraídas e do código compilado na instalação.
+
+**Conferido na TV pela usuária:**
+
+- **SmartTube:** na primeira abertura, não carregou os vídeos. Apareceu o aviso "fixing dns" e o app reabriu sozinho. Depois disso, funciona e reproduz os vídeos.
+- **Brasil TV:** abre, mas pede um **código de ativação do aparelho**, e a usuária não consegue entrar na própria conta. Provavelmente foi por isso que, antes, ela tinha instalado o HTV.
+- **Previsão da usuária confirmada:** o problema veio de o app não estar num aparelho já ativado. A TV box geralmente vem com o app instalado e ativado de fábrica. Instalado por fora, o app não aceita a conta dela.
+
+**Decisão da usuária: desistir do IPTV.** O YouTube basta. O Brasil TV foi desinstalado com `adb uninstall com.interactive.brasiIiptv` (`Success`).
+
+| Estado da TV no fim da etapa 2.4 | |
+|---|---|
+| Pacotes | 118 (só um de terceiros: `org.smarttube.stable`) |
+| Espaço livre em `/data` | 603 MB |
+
+Etapa do YouTube concluída; IPTV abandonado. Falta só o launcher (situação no fim do [plano](../docs/superpowers/plans/2026-11-20-limpeza.md)).
