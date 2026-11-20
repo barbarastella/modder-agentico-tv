@@ -3,7 +3,7 @@
 **Data:** 2026-11-20
 **Harness:** Claude Code (extensão do VS Code), com o plugin superpowers
 **Modelo:** Claude Opus 5.5 (`claude-opus-5-5`)
-**Horas gastas:** _(preencher)_
+**Horas gastas:** 2 horas.
 
 ## Ponto de partida
 
@@ -68,20 +68,20 @@ Observações importantes para as próximas etapas:
 
 Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mensagem do modelo).
 
-| Atividade                                                               | Chamadas | Entrada (nova + cache criado) | Cache lido |         Saída |
-| ----------------------------------------------------------------------- | -------: | ----------------------------: | ---------: | ------------: |
-| Retomada, script, previsão e arquivo de resumo                          |       13 |                     ~32,6 mil |   ~690 mil |     ~10,5 mil |
-| Execução do diagnóstico, correção da conexão e registro do resultado    |       ~8 |                        ~5 mil |     ~0,5 M |        ~6 mil |
-| Planejamento da limpeza (lista, design, previsão)                       |        6 |                      ~5,6 mil |     ~0,5 M |      ~7,3 mil |
-| Plano, scripts da limpeza, testes com `-Simular` e TCL Channel na lista |       19 |                     ~62,5 mil |     ~1,6 M |     ~17,1 mil |
-| Remoção na TV e verificação                                             |        3 |                      ~1,4 mil |     ~0,3 M |      ~1,2 mil |
-| Problema 2.1: investigação, registro e remoção do `partnercustomizer`   |        9 |                      ~8,1 mil |     ~0,9 M |      ~6,6 mil |
-| Etapas 2.2 e 2.3: espaço, `ttvs`, limpeza de arquivos e remoção do HTV  |       20 |                       ~29 mil |     ~2,5 M |     ~21,3 mil |
-| Etapa 2.4: pesquisa e escolha do YouTube sem anúncios (depois do `/clear`) |        8 |                     ~31,8 mil |   ~444 mil |      ~3,7 mil |
-| Etapa 2.4: download do SmartTube e registro da previsão                 |        6 |                      ~8,8 mil |   ~407 mil |      ~3,9 mil |
-| Etapa 2.4: instalação (com o travamento do Brasil TV)                   |       10 |                      ~8,1 mil |   ~772 mil |      ~3,8 mil |
-| Etapa 2.4: resultado, desinstalação do Brasil TV, plano e registros     |        7 |                     ~12,1 mil |   ~607 mil |      ~6,8 mil |
-| **Total do dia**                                                        | **~109** |                  **~206 mil** | **~9,2 M** |   **~88 mil** |
+| Atividade                                                                  | Chamadas | Entrada (nova + cache criado) | Cache lido |       Saída |
+| -------------------------------------------------------------------------- | -------: | ----------------------------: | ---------: | ----------: |
+| Retomada, script, previsão e arquivo de resumo                             |       13 |                     ~32,6 mil |   ~690 mil |   ~10,5 mil |
+| Execução do diagnóstico, correção da conexão e registro do resultado       |       ~8 |                        ~5 mil |     ~0,5 M |      ~6 mil |
+| Planejamento da limpeza (lista, design, previsão)                          |        6 |                      ~5,6 mil |     ~0,5 M |    ~7,3 mil |
+| Plano, scripts da limpeza, testes com `-Simular` e TCL Channel na lista    |       19 |                     ~62,5 mil |     ~1,6 M |   ~17,1 mil |
+| Remoção na TV e verificação                                                |        3 |                      ~1,4 mil |     ~0,3 M |    ~1,2 mil |
+| Problema 2.1: investigação, registro e remoção do `partnercustomizer`      |        9 |                      ~8,1 mil |     ~0,9 M |    ~6,6 mil |
+| Etapas 2.2 e 2.3: espaço, `ttvs`, limpeza de arquivos e remoção do HTV     |       20 |                       ~29 mil |     ~2,5 M |   ~21,3 mil |
+| Etapa 2.4: pesquisa e escolha do YouTube sem anúncios (depois do `/clear`) |        8 |                     ~31,8 mil |   ~444 mil |    ~3,7 mil |
+| Etapa 2.4: download do SmartTube e registro da previsão                    |        6 |                      ~8,8 mil |   ~407 mil |    ~3,9 mil |
+| Etapa 2.4: instalação (com o travamento do Brasil TV)                      |       10 |                      ~8,1 mil |   ~772 mil |    ~3,8 mil |
+| Etapa 2.4: resultado, desinstalação do Brasil TV, plano e registros        |        7 |                     ~12,1 mil |   ~607 mil |    ~6,8 mil |
+| **Total do dia**                                                           | **~109** |                  **~206 mil** | **~9,2 M** | **~88 mil** |
 
 A atividade com mais tokens de entrada foi a do plano e dos scripts. Ela começou logo depois do `/compact`, que obrigou o agente a reler os arquivos e as skills. Na etapa 2.4, o `/clear` teve o mesmo efeito em menor escala: a primeira atividade concentrou metade da entrada nova da etapa (~31,8 mil de ~61 mil). Esta medição de tokens não entrou na tabela.
 
@@ -229,6 +229,7 @@ O agente verificou com `dumpsys package com.tcl.ttvs` (só leitura) o que o paco
 - Alexa (`alexa.core.AlexaService`) e coleta de dados de uso (`bi`).
 
 **Limpeza periódica:** como o `ttvs` fica, o agente criou o [`scripts/limpar-arquivos.ps1`](../scripts/limpar-arquivos.ps1).
+
 - Ele apaga os `*.tmp.apk` de `/sdcard/com.tcl.ttvs/download` e, com `-Downloads`, os `*.apk` de `/sdcard/Download`.
 - Tem modo `-Simular`. Apagar arquivos não dá para desfazer.
 - Os apps de limpeza para a TV foram descartados. No Android 11, um app só apaga a pasta de outro se receber acesso total ao armazenamento, e seria mais um app ocupando espaço e RAM.
@@ -237,11 +238,11 @@ O agente verificou com `dumpsys package com.tcl.ttvs` (só leitura) o que o paco
 
 **Execução:**
 
-| Passo | Livre em `/data` |
-|---|---|
-| Antes | 465 MB |
-| `limpar-arquivos.ps1 -Downloads`: simulação listou 16 arquivos, depois 16 apagados (11 da TCL, 5 de Download) | 737 MB |
-| `adb uninstall com.interactive.htviptv` → `Success` | **793 MB** |
+| Passo                                                                                                         | Livre em `/data` |
+| ------------------------------------------------------------------------------------------------------------- | ---------------- |
+| Antes                                                                                                         | 465 MB           |
+| `limpar-arquivos.ps1 -Downloads`: simulação listou 16 arquivos, depois 16 apagados (11 da TCL, 5 de Download) | 737 MB           |
+| `adb uninstall com.interactive.htviptv` → `Success`                                                           | **793 MB**       |
 
 - Pacotes: 119 → 117 (o `partnercustomizer` e o HTV).
 - No dia, o espaço livre passou de 298 MB, antes da limpeza, para 793 MB.
@@ -271,9 +272,9 @@ Instalação com `adb install`:
 - **Brasil TV** (`com.interactive.brasiIiptv`, baixado pela usuária do site do app): a TV mostrou o aviso do Play Protect de que o app poderia ser nocivo. A usuária escolheu "Instalar mesmo assim", mas o `adb install` ficou travado (mais de 5 min sem resposta). O agente cancelou e tentou de novo: `Success`.
 - O nome do pacote tem **"I" maiúsculo** no lugar do "l" (`brasiIiptv`). O prefixo `com.interactive` é o mesmo do HTV; a usuária confirmou que os dois são do mesmo desenvolvedor.
 
-|                         | Antes  | Depois                |
-| ----------------------- | ------ | --------------------- |
-| Pacotes                 | 117    | 119                   |
+|                         | Antes  | Depois               |
+| ----------------------- | ------ | -------------------- |
+| Pacotes                 | 117    | 119                  |
 | Espaço livre em `/data` | 793 MB | **615 MB** (−178 MB) |
 
 Os APKs somam ~79 MB. O resto vem das bibliotecas extraídas e do código compilado na instalação.
@@ -286,9 +287,9 @@ Os APKs somam ~79 MB. O resto vem das bibliotecas extraídas e do código compil
 
 **Decisão da usuária: desistir do IPTV.** O YouTube basta. O Brasil TV foi desinstalado com `adb uninstall com.interactive.brasiIiptv` (`Success`).
 
-| Estado da TV no fim da etapa 2.4 | |
-|---|---|
-| Pacotes | 118 (só um de terceiros: `org.smarttube.stable`) |
-| Espaço livre em `/data` | 603 MB |
+| Estado da TV no fim da etapa 2.4 |                                                  |
+| -------------------------------- | ------------------------------------------------ |
+| Pacotes                          | 118 (só um de terceiros: `org.smarttube.stable`) |
+| Espaço livre em `/data`          | 603 MB                                           |
 
 Etapa do YouTube concluída; IPTV abandonado. Falta só o launcher (situação no fim do [plano](../docs/superpowers/plans/2026-11-20-limpeza.md)).
