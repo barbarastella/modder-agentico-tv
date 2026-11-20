@@ -14,6 +14,14 @@ Resumo de cada etapa: o que eu previ **antes** do teste e o que aconteceu **depo
 
 **Resultado:**
 
-- Limpeza: _(preencher depois do teste)_
+- Limpeza: a desinstalação correu bem, como previsto. Os 10 apps saíram sem falha e o espaço livre subiu de 298 MB para 485 MB. **Não houve timeout** nesta etapa (essa parte da previsão não se confirmou). Mas apareceu um problema: ficaram na tela um ícone do TCL Channel que só abre "coming soon" e um atalho do Google Movies & TV que leva para a loja (ver 2.1).
 - YouTube sem anúncios: _(preencher depois do teste)_
 - IPTV: _(preencher depois do teste)_
+
+### 2.1. Problema: ícone "coming soon" e atalho do Movies & TV que sobraram
+
+**Problema:** depois da limpeza, o segundo ícone do TCL Channel passou a abrir só "coming soon", e ficou um atalho do Movies & TV que leva para a loja. O agente descobriu que os dois vêm do pacote `com.tcl.partnercustomizer`, que personaliza a tela inicial, cuida do botão da TCL no controle e tem um módulo de anúncios.
+
+**Previsão:** Tentarei desinstalar esse segundo TCL Channel pra ver o que acontece. Minha previsão é de que não irá quebrar nada. Não é problema a tela inicial se reorganizar ou o launcher ficar estranho, pois será removido/alterado, só não pode deixar de funcionar. Se der muito problema, poderemos restaurar e manter este aplicativo.
+
+**Resultado:** _(preencher depois do teste)_

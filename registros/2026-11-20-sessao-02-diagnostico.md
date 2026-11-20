@@ -96,6 +96,38 @@ Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mens
 
 > A minha previsão é que enfrentaremos outros problemas de timeout, como no primeiro script. Mas que a desinstalação ocorrerá bem. Talvez tenhamos problemas de instalação com o IPTV, talvez com o agente se recusando a instalá-lo. Pode ser que o agente não encontre o download de algum YouTube AD Free dentro das condições (leve, funcional) e precise que eu forneça o apk.
 
-### Resultado (depois do teste)
+### Resultado da limpeza (depois do teste)
+
+Plano: [`docs/superpowers/plans/2026-11-20-limpeza.md`](../docs/superpowers/plans/2026-11-20-limpeza.md). Scripts: [`limpeza.ps1`](../scripts/limpeza.ps1), [`pacotes-remover.txt`](../scripts/pacotes-remover.txt), [`restaurar.ps1`](../scripts/restaurar.ps1); a conexão com tentativas foi para [`conexao.ps1`](../scripts/conexao.ps1).
+
+**Previsão confirmada na parte da desinstalação; a parte do timeout não se confirmou.**
+
+- Antes da remoção, o agente testou cada script com `-Simular` e verificou que a TV continuou com 129 pacotes. Também testou a falha de conexão com um IP inexistente: 3 tentativas e depois uma mensagem de erro.
+- A usuária acrescentou o TCL Channel depois do plano (`com.tcl.waterfall.overseas`). O YouTube Music já estava na lista.
+- **Remoção:** 10 removidos, 0 falhas, 0 timeouts. A conexão funcionou de primeira em todas as execuções.
+
+| | Antes | Depois |
+|---|---|---|
+| Espaço livre em `/data` | 298 MB (90%) | **485 MB** (83%), +187 MB |
+| Pacotes | 129 | 119 |
+| Launcher | `tvlauncher` | `tvlauncher` |
+
+- Rodar a limpeza uma segunda vez marcou os 10 como "pulado", sem erro e sem duplicar a lista para desfazer.
+- **Conferido na TV pela usuária:** os apps removidos sumiram da tela. O HTV continua lá, de propósito (só vai ser trocado quando ela fornecer o APK).
+
+### Problema encontrado: ícone "coming soon" e atalho do Movies & TV
+
+Depois da limpeza, ainda aparecia um atalho do **Google Movies & TV**, que leva para a loja e o aluguel de filmes. O segundo ícone do TCL Channel sumiu, e o que sobrou só abre "coming soon".
+
+**Investigação do agente:**
+- O app `com.google.android.videos` já não está instalado.
+- O ícone que sobrou é `com.tcl.partnercustomizer/.tkey.WithIcon`. No sistema, esse pacote se chama `CustomizeGoogleLauncher`. Ele recebe `com.google.android.tvlauncher.action.PARTNER_CONFIGURATION`, ou seja, passa ao launcher do Google os apps "sugeridos" pela TCL; o atalho do Movies & TV provavelmente vem daí. Ele também cuida do botão da TCL no controle (`tkey.*`) e tem um módulo de anúncios (`libadvert.jar`).
+- **Proposta do agente:** remover o pacote, de forma reversível com `restaurar.ps1`. Risco: a tela inicial se reorganizar.
+
+### Previsão para o problema (antes do teste)
+
+> Tentarei desinstalar esse segundo TCL Channel pra ver o que acontece. Minha previsão é de que não irá quebrar nada. Não é problema a tela inicial se reorganizar ou o launcher ficar estranho, pois será removido/alterado, só não pode deixar de funcionar. Se der muito problema, poderemos restaurar e manter este aplicativo.
+
+### Resultado do problema (depois do teste)
 
 _(preencher)_
