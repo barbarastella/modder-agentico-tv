@@ -77,24 +77,32 @@ Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mens
 | Remoção na TV e verificação                                             |        3 |                      ~1,4 mil |     ~0,3 M |      ~1,2 mil |
 | Problema 2.1: investigação, registro e remoção do `partnercustomizer`   |        9 |                      ~8,1 mil |     ~0,9 M |      ~6,6 mil |
 | Etapas 2.2 e 2.3: espaço, `ttvs`, limpeza de arquivos e remoção do HTV  |       20 |                       ~29 mil |     ~2,5 M |     ~21,3 mil |
-| **Total do dia**                                                        |  **~78** |                  **~145 mil** | **~7,0 M** |   **~70 mil** |
+| Etapa 2.4: pesquisa e escolha do YouTube sem anúncios (depois do `/clear`) |        8 |                     ~31,8 mil |   ~444 mil |      ~3,7 mil |
+| Etapa 2.4: download do SmartTube e registro da previsão                 |        6 |                      ~8,8 mil |   ~407 mil |      ~3,9 mil |
+| Etapa 2.4: instalação (com o travamento do Brasil TV)                   |       10 |                      ~8,1 mil |   ~772 mil |      ~3,8 mil |
+| Etapa 2.4: resultado, desinstalação do Brasil TV, plano e registros     |        7 |                     ~12,1 mil |   ~607 mil |      ~6,8 mil |
+| **Total do dia**                                                        | **~109** |                  **~206 mil** | **~9,2 M** |   **~88 mil** |
 
-A atividade com mais tokens de entrada foi a do plano e dos scripts. Ela começou logo depois do `/compact`, que obrigou o agente a reler os arquivos e as skills.
+A atividade com mais tokens de entrada foi a do plano e dos scripts. Ela começou logo depois do `/compact`, que obrigou o agente a reler os arquivos e as skills. Na etapa 2.4, o `/clear` teve o mesmo efeito em menor escala: a primeira atividade concentrou metade da entrada nova da etapa (~31,8 mil de ~61 mil). Esta medição de tokens não entrou na tabela.
 
 ## Aceito / refeito / não delegado
 
 - **Aceito:**
   - script de diagnóstico e correção das tentativas de conexão;
   - plano e scripts da limpeza (`limpeza.ps1`, `restaurar.ps1`, `conexao.ps1`);
-  - investigação do `partnercustomizer` e a proposta de removê-lo.
+  - investigação do `partnercustomizer` e a proposta de removê-lo;
+  - escolha do SmartTube estável `armeabi-v7a` (conferida pela usuária no GitHub), download e instalação.
 - **Refeito:**
+  - a observação do agente de que a causa do problema do Brasil TV não estava verificada. A usuária explicou o que quis dizer (o app só funciona num aparelho já ativado), e o registro foi corrigido;
+  - a hipótese do agente de que o SmartTube beta tinha sido removido pelo Play Protect. Ele tinha saído na nossa limpeza;
   - a previsão passou a ser minha. O agente tinha escrito uma previsão própria, que virou "expectativa do agente". Também criei o [resumo de previsões e resultados](previsoes-e-resultados.md);
   - a lista de remoção ganhou o TCL Channel depois do plano.
 - **Não delegado:**
   - as previsões;
   - a escolha dos apps a remover;
   - a conferência na TV de que tudo continuava funcionando;
-  - o APK do Brasil TV, que eu vou fornecer.
+  - o APK do Brasil TV, que eu forneci, e a decisão de desistir do IPTV;
+  - os commits, que só eu faço.
 
 ## Etapa: planejamento da limpeza, do YouTube sem anúncios e do IPTV
 
