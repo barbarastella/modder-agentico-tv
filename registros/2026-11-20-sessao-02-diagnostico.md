@@ -83,7 +83,7 @@ Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mens
 | Etapa 2.4: resultado, desinstalação do Brasil TV, plano e registros        |        7 |                     ~12,1 mil |   ~607 mil |    ~6,8 mil |
 | **Total do dia**                                                           | **~109** |                  **~206 mil** | **~9,2 M** | **~88 mil** |
 
-A atividade com mais tokens de entrada foi a do plano e dos scripts. Ela começou logo depois do `/compact`, que obrigou o agente a reler os arquivos e as skills. Na etapa 2.4, o `/clear` teve o mesmo efeito em menor escala: a primeira atividade concentrou metade da entrada nova da etapa (~31,8 mil de ~61 mil). Esta medição de tokens não entrou na tabela.
+A atividade com mais tokens de entrada foi a do plano e dos scripts. Ela começou logo depois do `/compact`, que obrigou o agente a reler os arquivos e as skills. Na etapa 2.4, o `/clear` teve o mesmo efeito em menor escala: a primeira atividade concentrou metade da entrada nova da etapa (~31,8 mil de ~61 mil). Esta medição de tokens não entrou na tabela. Somando o transcript inteiro da sessão, o total ficou em **126 chamadas, ~223 mil de entrada, ~11,1 M de cache lido e ~100 mil de saída**. O total do projeto está no [README](../README.md#-uso-de-tokens).
 
 ## Aceito / refeito / não delegado
 

@@ -175,6 +175,8 @@ O Android usa a memória que sobra para guardar outros apps em cache. Por isso a
 | Liberar mais armazenamento                                   | ❌ **Não confirmou.** Desativar um app não apaga o APK nem a atualização dele em `/data`. O espaço livre foi de 603 MB para 617 MB, mesmo com os 14 MB do Projectivy, mas essa variação vem de cache, não dos apps desativados. O ganho real foi de **RAM**: a livre subiu de ~44 MB para ~74 MB.                                       |
 | Manter a Play Store e o login no Google sem problemas        | ✅ **Confirmou.** A Play Store (`com.android.vending`) e os serviços do Google não foram mexidos, e o Projectivy foi instalado com a conta da usuária.                                                                                                                                                                                  |
 
+**Previsão pendente da sessão 02** ("Talvez só seja possível remover o atalho do Movies & TV na troca do launcher"): **confirmou.** _Adição posterior: este resultado foi esquecido no fechamento da etapa e acrescentado na consolidação final, para manter o registro completo. A previsão foi commitada antes, no registro da [sessão 02](2026-11-20-sessao-02-diagnostico.md)._ O atalho era a aba "Loja" do `tvlauncher` e saiu da tela quando ele foi desativado.
+
 **Contratempos que não estavam previstos:**
 
 - O serviço de acessibilidade do Projectivy não assumiu o botão Home enquanto o `tvlauncher` estava ativo. O Projectivy só virou o launcher depois que o antigo foi desativado.
@@ -261,7 +263,7 @@ Medido pelo transcript da sessão do Claude Code: a soma do campo `usage` de cad
 - A atividade mais cara foi a da tela preta, com ~2,4 M de cache lido. Teve muitas chamadas curtas, e cada uma relê todo o contexto acumulado. Os prints da TV também pesam.
 - As quedas do ADB custaram ~2,7 M de cache lido somando as duas atividades, quase só em tentativas de reconexão.
 - A personalização em si, feita pela usuária com o controle, quase não gastou tokens. Se o agente navegasse pelos menus por prints, o custo seria muito maior.
-- O fechamento não está completo na tabela: a escrita destes registros veio depois da medição.
+- O fechamento não está completo na tabela: a escrita destes registros veio depois da medição. Somando o transcript inteiro da sessão, com os subagentes, o total ficou em **113 chamadas, ~117 mil de entrada, ~10,3 M de cache lido e ~60 mil de saída**. O total do projeto está no [README](../README.md#-uso-de-tokens).
 
 ## Aceito / refeito / não delegado
 

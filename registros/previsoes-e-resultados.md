@@ -2,6 +2,14 @@
 
 Resumo de cada etapa: o que eu previ **antes** do teste e o que aconteceu **depois**. Os detalhes de cada etapa estão no registro da sessão correspondente.
 
+## 0. Primeira conexão ADB — 2026-11-19 ([sessão 01](2026-11-19-sessao-01-planejamento.md))
+
+> **Adição posterior.** Esta etapa foi incluída aqui só na consolidação final (2026-11-20), depois das sessões 01 a 03, para que este resumo fique completo. Ela não foi escrita antes das outras etapas. A previsão original está na [sessão 01](2026-11-19-sessao-01-planejamento.md#previsão-do-agente-antes-do-teste) e foi commitada antes do teste.
+
+**Previsão:** nesta etapa, a previsão foi escrita pelo agente, antes de combinarmos que as previsões seriam minhas. Ele previu o caminho dos menus para ligar a depuração, que a porta 5555 funcionaria só com a Depuração USB ligada (sem cabo nem `adb tcpip`) e que a primeira conexão ficaria `unauthorized` até eu aceitar o aviso na TV.
+
+**Resultado:** Parcialmente confirmada. O caminho geral dos menus estava certo, mas o item "Versão" não existia com esse nome. A conexão pela porta 5555 e o aviso de autorização aconteceram como previsto.
+
 ## 1. Diagnóstico da TV — 2026-11-20 ([sessão 02](2026-11-20-sessao-02-diagnostico.md))
 
 **Previsão:** Com o script `diagnostico.ps1`, identifico o modelo, arquitetura, RAM, armazenamento, resolução, launcher atual e pacotes já instalados, sem alterar nada na TV. O agente não sofrerá empecilhos.
@@ -27,6 +35,10 @@ Resumo de cada etapa: o que eu previ **antes** do teste e o que aconteceu **depo
 **Resultado:** A previsão se confirmou: nada quebrou. O pacote foi removido sem falha e a tela inicial continua funcionando normalmente. O botão da TCL no controle deixou de fazer qualquer coisa, assim como os botões dos outros apps removidos (Prime Video, Netflix etc.). Era esperado e não é problema. Quase não liberou espaço (+1 MB). O "coming soon" sumiu. Ele não era um ícone: era a tela que o TCL Channel restante mostrava ao ser aberto. Mas o **atalho do Movies & TV continua**: ele leva para a aba "Loja" do launcher, ou seja, faz parte do próprio launcher do Google.
 
 **Previsão (para a etapa do launcher):** Talvez só seja possível remover o atalho do Movies & TV na troca do launcher.
+
+> **Adição posterior.** O resultado desta previsão foi esquecido no fechamento da etapa 3 e só foi acrescentado na consolidação final (2026-11-20), para manter o registro completo. A previsão em si foi commitada antes do teste, no registro da [sessão 02](2026-11-20-sessao-02-diagnostico.md), antes de qualquer commit da sessão 03.
+
+**Resultado (na etapa 3):** A previsão se confirmou. O atalho era a aba "Loja" do `tvlauncher`. Com o Projectivy no lugar e o `tvlauncher` desativado, o atalho saiu da tela junto com o launcher antigo.
 
 ### 2.2. Problema: a TV consome espaço sozinha
 

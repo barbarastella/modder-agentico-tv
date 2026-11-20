@@ -3,7 +3,7 @@
 **Data:** 2026-11-19
 **Harness:** Claude Code (extensão do VS Code), com o plugin superpowers 7.0.2 (skill `brainstorming`)
 **Modelo:** Claude Opus 5.5 (`claude-opus-5-5`)
-**Horas gastas:** _(preencher)_
+**Horas gastas:** ~30 minutos.
 **Gasto com o modelo:** assinatura Claude Pro (mensalidade fixa). O gasto é medido em tokens; ver tabela abaixo.
 **Teto de gasto definido:** ver "Estimativa de gasto" abaixo.
 
@@ -29,6 +29,8 @@ Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mens
 | Critério de sessões, estimativa de gasto, dados da TV, assinatura e `/compact` |        4 |                        ~4 mil |     ~255 mil |      ~4,9 mil |
 | Ativação da depuração, previsão e primeira conexão ADB (nova conversa)         |       11 |                     ~24,4 mil |     ~530 mil |      ~5,3 mil |
 | **Total do dia**                                                               |   **24** |                   **~59 mil** | **~1,26 M** | **~17,9 mil** |
+
+A tabela foi medida antes do fechamento da sessão. Somando os dois transcripts inteiros do dia, o total ficou em **32 chamadas, ~68 mil de entrada, ~1,74 M de cache lido e ~24 mil de saída**. O total do projeto e a comparação com a estimativa abaixo estão no [README](../README.md#-uso-de-tokens).
 
 ## Estimativa de gasto (teto de referência)
 
