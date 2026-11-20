@@ -51,3 +51,11 @@ O consumo de espaço ao longo do dia provavelmente vem desse updater.
 **Previsão:** Imagino que o `com.tcl.ttvs` será relevante para o funcionamento da TV, pois, ao que parece, ele instala atualizações dos apps nativos da TCL. Provavelmente não será possível desinstalá-lo sem prejudicar o desempenho da TV.
 
 **Resultado:** A previsão se confirmou: o `com.tcl.ttvs` é importante e ficou. Além de atualizar os apps da TCL, ele cuida da atualização do sistema (firmware), da restauração de fábrica e do T-Cast (controlar a TV pelo celular). O agente criou o script `limpar-arquivos.ps1` para apagar os arquivos que ele acumula, e o script apagou 16 APKs inúteis (11 da TCL e 5 da pasta Download). Depois, o HTV foi desinstalado. O espaço livre subiu de **465 MB para 793 MB** (+328 MB). Somando a limpeza de apps, foi de 298 MB para 793 MB no dia. Decidi não fazer limpeza periódica, nem por script agendado nem por app de limpeza; por enquanto fica assim.
+
+### 2.4. Instalar o YouTube sem anúncios e o Brasil TV
+
+**Decisões:** o agente recomendou o SmartTube estável 32.80, na versão `armeabi-v7a` (24,4 MB), baixado do GitHub oficial do desenvolvedor. Conferi o GitHub e a escolha estava certa: a parte da minha previsão da etapa 2 sobre o agente não achar um APK adequado não se confirmou. O Brasil TV vai ser instalado com o APK que eu forneci.
+
+**Previsão:** A minha previsão é de que o Youtube será instalado e funcionará bem e corretamente. O Brasil TV pode acabar gerando algum problema, talvez, por não estar numa TV Box (não sei se isso é um problema real). Ou o agente pode acabar se recusando a instalar, talvez. Veremos!
+
+**Resultado:** _(preencher depois do teste)_

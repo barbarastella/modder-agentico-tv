@@ -1,2 +1,5 @@
 # Saídas brutas dos scripts (podem conter dados do aparelho)
 saidas/
+
+# APKs para instalação
+apks/

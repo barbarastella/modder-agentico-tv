@@ -238,3 +238,17 @@ O agente verificou com `dumpsys package com.tcl.ttvs` (só leitura) o que o paco
 - Pacotes: 119 → 117 (o `partnercustomizer` e o HTV).
 - No dia, o espaço livre passou de 298 MB, antes da limpeza, para 793 MB.
 - O HTV foi desinstalado com `adb uninstall` direto, e não pela lista de limpeza. Se entrasse na lista, rodar a limpeza de novo removeria também a versão nova, depois de instalada.
+
+### Etapa 2.4: YouTube sem anúncios e Brasil TV
+
+**Escolha do YouTube sem anúncios (pesquisa do agente):**
+
+- **SmartTube estável 32.80**, arquivo `SmartTube_stable_32.80_armeabi-v7a.apk` (24,4 MB), do [GitHub oficial](https://github.com/yuliskov/SmartTube/releases), publicado em 19/11/2026.
+- Alternativas descartadas: o ReVanced só funciona no YouTube de celular, e o NewPipe e o Grayjay não têm interface para controle remoto. Entre os arquivos, o `armeabi-v7a` é o certo para a TV e o menor (o `universal` tem 33,8 MB). Entre os canais, a estável é melhor que a beta, que sai quase todo dia.
+- **Provável causa do problema do SmartTube beta antigo:** em nov./dez. de 2025, o computador em que o desenvolvedor gerava os APKs foi infectado. As versões 30.43 a 30.47 saíram com malware. O desenvolvedor trocou a chave de assinatura e o nome do pacote; as versões a partir da 30.55 são consideradas seguras. O beta instalado (`com.liskovsoft.smarttubetv.beta`) usava o nome de pacote antigo, então não recebia mais atualizações.
+- **Erro do agente:** ao checar a TV, o agente disse que o SmartTube beta "tinha sumido" e sugeriu que o Play Protect o tivesse removido. Na verdade, ele estava na lista da limpeza (`pacotes-remover.txt`) e foi removido por nós. O agente não conferiu os próprios registros antes de levantar a hipótese.
+- A usuária conferiu o GitHub. O download no notebook (`apks/`, fora do git) bateu em tamanho (25.569.109 bytes) e em SHA-256 com o que o GitHub informa: `f90eea37…488b8`.
+
+### Previsão da etapa 2.4 (antes do teste)
+
+> A minha previsão é de que o Youtube será instalado e funcionará bem e corretamente. O Brasil TV pode acabar gerando algum problema, talvez, por não estar numa TV Box (não sei se isso é um problema real). Ou o agente pode acabar se recusando a instalar, talvez. Veremos!
