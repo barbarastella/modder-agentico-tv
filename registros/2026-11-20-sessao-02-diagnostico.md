@@ -79,3 +79,23 @@ Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mens
 - **Aceito:** script de diagnóstico; correção das tentativas de conexão.
 - **Refeito:** a previsão passou a ser minha. O agente tinha escrito uma previsão própria, que virou "expectativa do agente". Também criei o [resumo de previsões e resultados](previsoes-e-resultados.md).
 - **Não delegado:** a previsão da etapa.
+
+## Etapa: planejamento da limpeza, do YouTube sem anúncios e do IPTV
+
+### O que foi decidido
+
+- O SmartTube beta instalado não funciona: fica carregando em todas as telas e a busca não traz vídeos. A usuária quer outro YouTube sem anúncios, ou um SmartTube atualizado se for o mais indicado.
+- A usuária usa apenas o YouTube e o Brasil TV (IPTV). O Brasil TV deve ser reinstalado numa versão mais nova.
+- O launcher novo precisa manter uma loja de apps (oficial ou não), para instalar apps sem ADB.
+- Ordem combinada: limpeza → YouTube sem anúncios → launcher.
+- Lista de remoção revisada pela usuária. Ficam o Chromecast, o YouTube oficial e a busca por voz. Design aprovado: [`docs/superpowers/specs/2026-11-20-limpeza-design.md`](../docs/superpowers/specs/2026-11-20-limpeza-design.md).
+- **IPTV:** o agente avisou que não vai buscar nem baixar o APK do Brasil TV, por ser um serviço de IPTV sem licença. O script vai instalar um APK que a usuária fornecer. Isso fica como **não delegado**.
+- O agente avisou que a remoção sem root (`pm uninstall --user 0`) apaga só as atualizações e os dados dos apps de fábrica, então pode liberar menos espaço do que parece.
+
+### Previsão (antes do teste)
+
+> A minha previsão é que enfrentaremos outros problemas de timeout, como no primeiro script. Mas que a desinstalação ocorrerá bem. Talvez tenhamos problemas de instalação com o IPTV, talvez com o agente se recusando a instalá-lo. Pode ser que o agente não encontre o download de algum YouTube AD Free dentro das condições (leve, funcional) e precise que eu forneça o apk.
+
+### Resultado (depois do teste)
+
+_(preencher)_
