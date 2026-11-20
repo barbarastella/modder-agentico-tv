@@ -72,4 +72,4 @@ O consumo de espaço ao longo do dia provavelmente vem desse updater.
 
 **Previsão:** Minha previsão é de que não será possível personalizar da forma que eu gostaria, mas encontraremos um meio termo aceitável. Meu objetivo é deixar a interface mais simples e clean, sem poluição visual e que permita encontrar os aplicativos de forma fácil.
 
-**Resultado:** _(preencher depois do teste)_
+**Resultado:** A previsão se confirmou: ficou num meio-termo aceitável. Fiz a personalização pelo controle, com o agente orientando. Não consegui juntar numa seção só os ícones extras, que não são apps, nem deixar os apps em grade. Mas a interface ficou mais limpa, os apps ficaram fáceis de achar e a TV parou de travar. Removemos o `copydatatotv` e o `useragreement`; o serviço do controle Bluetooth ficou, por recomendação do agente. Considero o plano um sucesso.
