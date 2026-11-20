@@ -72,13 +72,28 @@ Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mens
 |---|---:|---:|---:|---:|
 | Retomada, script, previsão e arquivo de resumo | 13 | ~32,6 mil | ~690 mil | ~10,5 mil |
 | Execução do diagnóstico, correção da conexão e registro do resultado | ~8 | ~5 mil | ~0,5 M | ~6 mil |
-| **Total parcial do dia** | **~21** | **~38 mil** | **~1,2 M** | **~16,5 mil** |
+| Planejamento da limpeza (lista, design, previsão) | 6 | ~5,6 mil | ~0,5 M | ~7,3 mil |
+| Plano, scripts da limpeza, testes com `-Simular` e TCL Channel na lista | 19 | ~62,5 mil | ~1,6 M | ~17,1 mil |
+| Remoção na TV e verificação | 3 | ~1,4 mil | ~0,3 M | ~1,2 mil |
+| Problema 2.1: investigação, registro e remoção do `partnercustomizer` | 9 | ~8,1 mil | ~0,9 M | ~6,6 mil |
+| **Total parcial do dia** | **~58** | **~116 mil** | **~4,5 M** | **~48,7 mil** |
+
+A atividade com mais tokens de entrada foi a do plano e dos scripts. Ela começou logo depois do `/compact`, que obrigou o agente a reler os arquivos e as skills.
 
 ## Aceito / refeito / não delegado
 
-- **Aceito:** script de diagnóstico; correção das tentativas de conexão.
-- **Refeito:** a previsão passou a ser minha. O agente tinha escrito uma previsão própria, que virou "expectativa do agente". Também criei o [resumo de previsões e resultados](previsoes-e-resultados.md).
-- **Não delegado:** a previsão da etapa.
+- **Aceito:**
+  - script de diagnóstico e correção das tentativas de conexão;
+  - plano e scripts da limpeza (`limpeza.ps1`, `restaurar.ps1`, `conexao.ps1`);
+  - investigação do `partnercustomizer` e a proposta de removê-lo.
+- **Refeito:**
+  - a previsão passou a ser minha. O agente tinha escrito uma previsão própria, que virou "expectativa do agente". Também criei o [resumo de previsões e resultados](previsoes-e-resultados.md);
+  - a lista de remoção ganhou o TCL Channel depois do plano.
+- **Não delegado:**
+  - as previsões;
+  - a escolha dos apps a remover;
+  - a conferência na TV de que tudo continuava funcionando;
+  - o APK do Brasil TV, que eu vou fornecer.
 
 ## Etapa: planejamento da limpeza, do YouTube sem anúncios e do IPTV
 
@@ -129,5 +144,32 @@ Depois da limpeza, ainda aparecia um atalho do **Google Movies & TV**, que leva 
 > Tentarei desinstalar esse segundo TCL Channel pra ver o que acontece. Minha previsão é de que não irá quebrar nada. Não é problema a tela inicial se reorganizar ou o launcher ficar estranho, pois será removido/alterado, só não pode deixar de funcionar. Se der muito problema, poderemos restaurar e manter este aplicativo.
 
 ### Resultado do problema (depois do teste)
+
+**Previsão confirmada: nada quebrou.**
+
+- `com.tcl.partnercustomizer` foi acrescentado ao `pacotes-remover.txt`, e a limpeza rodou de novo: 1 removido, 10 pulados, nenhuma falha.
+- O launcher ativo continua o `tvlauncher`. Segundo a usuária, a tela inicial funciona normalmente.
+- O botão da TCL no controle não faz mais nada, assim como os botões de atalho dos apps removidos (Prime Video, Netflix etc.). Era esperado e foi aceito.
+- Espaço: 464 MB → 465 MB. O pacote era pequeno.
+
+### Problema encontrado: a TV consome espaço sozinha
+
+Medidas do espaço livre em `/data` ao longo do dia, sem a usuária instalar nada:
+
+| Momento | Livre |
+|---|---|
+| Diagnóstico (sessão 02) | 333 MB |
+| Diagnóstico antes da limpeza | 316 MB |
+| Início da remoção | 298 MB |
+| Logo depois da remoção dos 10 apps | 485 MB |
+| Antes de remover o `partnercustomizer` (poucos minutos depois) | 464 MB |
+
+Hipóteses do agente, ainda não verificadas: cache de apps (YouTube, Play Store), atualizações automáticas da Play Store baixando em segundo plano, ou logs e dados do sistema.
+
+### Previsão para o problema do espaço (antes do teste)
+
+> Minha previsão é de que não será possível liberar mais do que já foi feito, pelo menos nesta parte do plano. Eu espero liberar mais espaço após a desinstalação/alteração do launcher.
+
+### Resultado do problema do espaço (depois do teste)
 
 _(preencher)_

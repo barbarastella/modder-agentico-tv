@@ -17,7 +17,10 @@ com.google.android.play.games
 com.google.android.youtube.tvmusic
 # Alexa da TCL
 com.tcl.smartalexa
-# TCL Channel (app de canais da TCL; o outro ícone é do com.tcl.partnercustomizer, que fica)
+# TCL Channel (app de canais da TCL)
 com.tcl.waterfall.overseas
+# Personalização da TCL para a tela inicial: ícone "coming soon", botão TCL do controle,
+# apps sugeridos (atalho do Movies & TV) e módulo de anúncios. Ver etapa 2.1 nos registros.
+com.tcl.partnercustomizer
 # SmartTube beta (não funciona)
 com.liskovsoft.smarttubetv.beta

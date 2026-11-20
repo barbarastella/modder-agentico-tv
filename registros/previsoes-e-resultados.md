@@ -24,4 +24,12 @@ Resumo de cada etapa: o que eu previ **antes** do teste e o que aconteceu **depo
 
 **Previsão:** Tentarei desinstalar esse segundo TCL Channel pra ver o que acontece. Minha previsão é de que não irá quebrar nada. Não é problema a tela inicial se reorganizar ou o launcher ficar estranho, pois será removido/alterado, só não pode deixar de funcionar. Se der muito problema, poderemos restaurar e manter este aplicativo.
 
+**Resultado:** A previsão se confirmou: nada quebrou. O pacote foi removido sem falha e a tela inicial continua funcionando normalmente. O botão da TCL no controle deixou de fazer qualquer coisa, assim como os botões dos outros apps removidos (Prime Video, Netflix etc.). Era esperado e não é problema. Quase não liberou espaço (+1 MB).
+
+### 2.2. Problema: a TV consome espaço sozinha
+
+**Problema:** o espaço livre em `/data` vai caindo sem eu instalar nada: 333 MB no diagnóstico, 298 MB antes da limpeza, 485 MB logo depois dela e 464 MB poucos minutos mais tarde. Precisamos descobrir o que está usando esse espaço e se dá para liberar mais.
+
+**Previsão:** Minha previsão é de que não será possível liberar mais do que já foi feito, pelo menos nesta parte do plano. Eu espero liberar mais espaço após a desinstalação/alteração do launcher.
+
 **Resultado:** _(preencher depois do teste)_
