@@ -65,3 +65,11 @@ O consumo de espaço ao longo do dia provavelmente vem desse updater.
 **Previsão:** Prevejo que precisaremos buscar na internet um novo launcher, em vez de apenas alterar a interface do launcher existente. Espero que, dessa forma, muitos dos pacotes instalados que são dependentes do launcher atual também possam ser removidos, liberando ainda mais armazenamento. Espero poder manter a PlayStore como loja oficial e login com minha conta do Google, sem causar problemas.
 
 **Resultado:** A previsão se confirmou em parte. Foi preciso buscar um launcher novo: o agente recomendou o Projectivy e eu o instalei pela Play Store. A Play Store e a minha conta Google continuaram funcionando sem problemas. Mas poucos pacotes dependiam do launcher antigo: só ele e o `tvrecommendations`, e os dois foram desativados, não removidos. Por isso, quase não sobrou armazenamento (603 → 617 MB); o ganho foi de RAM, que subiu de ~44 para ~74 MB livres, depois de desativar também dois apps da TCL e do Google que rodavam em segundo plano. Houve problemas no caminho. O Projectivy só assumiu o botão Home depois que o launcher antigo foi desativado. A TV pediu uma atualização de 801 MB que não cabe no espaço livre, e eu cancelei. A tela ficou preta até eu tirar a TV da tomada. O ADB caiu duas vezes e precisei religar a depuração e a rede.
+
+### 3.1. Personalizar o Projectivy
+
+**Decisões:** quero uma interface mais limpa, sem imagem de fundo, com os apps em várias linhas e três seções (Aplicativos, Entradas e Configurações/Outros), escondendo as partes de aplicativos móveis e de perfis. Se der, quero remover alguns apps da TCL que não uso.
+
+**Previsão:** Minha previsão é de que não será possível personalizar da forma que eu gostaria, mas encontraremos um meio termo aceitável. Meu objetivo é deixar a interface mais simples e clean, sem poluição visual e que permita encontrar os aplicativos de forma fácil.
+
+**Resultado:** _(preencher depois do teste)_

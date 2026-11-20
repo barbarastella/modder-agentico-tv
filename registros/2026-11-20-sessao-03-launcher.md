@@ -191,6 +191,25 @@ O Android usa a memória que sobra para guardar outros apps em cache. Por isso a
 | Espaço livre em `/data` | 617 MB |
 | RAM livre | ~74 MB |
 
+## Etapa 3.1: personalização do Projectivy
+
+### O que a usuária quer
+
+- Uma interface mais limpa: **sem imagens passando nem imagem de fundo**.
+- **Esconder** as seções de aplicativos móveis e de perfis.
+- Se der, **apagar** os apps `com.tcl.copydatatotv`, `com.tcl.tcl_bt_rcu_service`, o de termos de uso (`com.tcl.useragreement`) e o de videochamada.
+- Mostrar a lista de apps da TV em **várias linhas**, em vez de uma fileira única que obriga a ficar rolando para o lado.
+- Mostrar **Entradas** abaixo da seção de apps, que é a principal e fica no início.
+- O ideal são **3 seções**: Aplicativos, Entradas e Configurações/Outros, com todo o resto.
+
+### Previsão (antes do teste)
+
+> Minha previsão é de que não será possível personalizar da forma que eu gostaria, mas encontraremos um meio termo aceitável. Meu objetivo é deixar a interface mais simples e clean, sem poluição visual e que permita encontrar os aplicativos de forma fácil.
+
+### Resultado (depois do teste)
+
+_(preencher depois do teste)_
+
 ## Uso de tokens
 
 _(preencher no fim da sessão)_
