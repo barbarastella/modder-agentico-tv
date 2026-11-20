@@ -1,0 +1,23 @@
+# Um pacote por linha. Linhas com # são ignoradas.
+# Lista decidida pela usuária (docs/superpowers/specs/2026-11-20-limpeza-design.md).
+
+# Netflix
+com.netflix.ninja
+# Prime Video
+com.amazon.amazonvideo.livingroom
+# Stan
+au.com.stan.and
+# Rakuten TV
+tv.wuaki.apptv
+# Google Play Filmes
+com.google.android.videos
+# Google Play Jogos
+com.google.android.play.games
+# YouTube Music
+com.google.android.youtube.tvmusic
+# Alexa da TCL
+com.tcl.smartalexa
+# TCL Channel (app de canais da TCL; o outro ícone é do com.tcl.partnercustomizer, que fica)
+com.tcl.waterfall.overseas
+# SmartTube beta (não funciona)
+com.liskovsoft.smarttubetv.beta
