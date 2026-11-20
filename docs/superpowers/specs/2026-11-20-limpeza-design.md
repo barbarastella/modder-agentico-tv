@@ -39,6 +39,7 @@ Esta é a 1ª de três partes. Depois vêm o YouTube sem anúncios e o launcher 
 | Google Play Jogos | `com.google.android.play.games` |
 | YouTube Music | `com.google.android.youtube.tvmusic` |
 | Alexa da TCL | `com.tcl.smartalexa` |
+| TCL Channel (acrescentado depois do plano) | `com.tcl.waterfall.overseas` |
 | SmartTube beta (não funciona) | `com.liskovsoft.smarttubetv.beta` |
 
 **Manter:**
