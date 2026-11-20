@@ -17,6 +17,9 @@ Este repositório acompanha a idealização e implementação do trabalho final 
 ## 📒 Registros
 Cada sessão de trabalho tem um arquivo próprio em [`registros/`](registros/), com data, previsões feitas antes de cada teste e resultados obtidos depois (em commits separados, para preservar a linha do tempo).
 
+**Resumo rápido:** [previsões e resultados de cada etapa](registros/previsoes-e-resultados.md).
+
 | Data | Sessão |
 |------|--------|
 | 2026-11-19 | [01 — Planejamento inicial](registros/2026-11-19-sessao-01-planejamento.md) |
+| 2026-11-20 | [02 — Diagnóstico da TV](registros/2026-11-20-sessao-02-diagnostico.md) |
