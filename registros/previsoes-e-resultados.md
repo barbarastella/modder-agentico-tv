@@ -24,7 +24,9 @@ Resumo de cada etapa: o que eu previ **antes** do teste e o que aconteceu **depo
 
 **Previsão:** Tentarei desinstalar esse segundo TCL Channel pra ver o que acontece. Minha previsão é de que não irá quebrar nada. Não é problema a tela inicial se reorganizar ou o launcher ficar estranho, pois será removido/alterado, só não pode deixar de funcionar. Se der muito problema, poderemos restaurar e manter este aplicativo.
 
-**Resultado:** A previsão se confirmou: nada quebrou. O pacote foi removido sem falha e a tela inicial continua funcionando normalmente. O botão da TCL no controle deixou de fazer qualquer coisa, assim como os botões dos outros apps removidos (Prime Video, Netflix etc.). Era esperado e não é problema. Quase não liberou espaço (+1 MB).
+**Resultado:** A previsão se confirmou: nada quebrou. O pacote foi removido sem falha e a tela inicial continua funcionando normalmente. O botão da TCL no controle deixou de fazer qualquer coisa, assim como os botões dos outros apps removidos (Prime Video, Netflix etc.). Era esperado e não é problema. Quase não liberou espaço (+1 MB). O "coming soon" sumiu. Ele não era um ícone: era a tela que o TCL Channel restante mostrava ao ser aberto. Mas o **atalho do Movies & TV continua**: ele leva para a aba "Loja" do launcher, ou seja, faz parte do próprio launcher do Google.
+
+**Previsão (para a etapa do launcher):** Talvez só seja possível remover o atalho do Movies & TV na troca do launcher.
 
 ### 2.2. Problema: a TV consome espaço sozinha
 
@@ -48,4 +50,4 @@ O consumo de espaço ao longo do dia provavelmente vem desse updater.
 
 **Previsão:** Imagino que o `com.tcl.ttvs` será relevante para o funcionamento da TV, pois, ao que parece, ele instala atualizações dos apps nativos da TCL. Provavelmente não será possível desinstalá-lo sem prejudicar o desempenho da TV.
 
-**Resultado:** _(preencher depois do teste)_
+**Resultado:** A previsão se confirmou: o `com.tcl.ttvs` é importante e ficou. Além de atualizar os apps da TCL, ele cuida da atualização do sistema (firmware), da restauração de fábrica e do T-Cast (controlar a TV pelo celular). O agente criou o script `limpar-arquivos.ps1` para apagar os arquivos que ele acumula, e o script apagou 16 APKs inúteis (11 da TCL e 5 da pasta Download). Depois, o HTV foi desinstalado. O espaço livre subiu de **465 MB para 793 MB** (+328 MB). Somando a limpeza de apps, foi de 298 MB para 793 MB no dia. Decidi não fazer limpeza periódica, nem por script agendado nem por app de limpeza; por enquanto fica assim.

@@ -76,7 +76,8 @@ Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mens
 | Plano, scripts da limpeza, testes com `-Simular` e TCL Channel na lista |       19 |                     ~62,5 mil |     ~1,6 M |     ~17,1 mil |
 | Remoção na TV e verificação                                             |        3 |                      ~1,4 mil |     ~0,3 M |      ~1,2 mil |
 | Problema 2.1: investigação, registro e remoção do `partnercustomizer`   |        9 |                      ~8,1 mil |     ~0,9 M |      ~6,6 mil |
-| **Total parcial do dia**                                                |  **~58** |                  **~116 mil** | **~4,5 M** | **~48,7 mil** |
+| Etapas 2.2 e 2.3: espaço, `ttvs`, limpeza de arquivos e remoção do HTV  |       20 |                       ~29 mil |     ~2,5 M |     ~21,3 mil |
+| **Total do dia**                                                        |  **~78** |                  **~145 mil** | **~7,0 M** |   **~70 mil** |
 
 A atividade com mais tokens de entrada foi a do plano e dos scripts. Ela começou logo depois do `/compact`, que obrigou o agente a reler os arquivos e as skills.
 
@@ -152,6 +153,12 @@ Depois da limpeza, ainda aparecia um atalho do **Google Movies & TV**, que leva 
 - O launcher ativo continua o `tvlauncher`. Segundo a usuária, a tela inicial funciona normalmente.
 - O botão da TCL no controle não faz mais nada, assim como os botões de atalho dos apps removidos (Prime Video, Netflix etc.). Era esperado e foi aceito.
 - Espaço: 464 MB → 465 MB. O pacote era pequeno.
+- O "coming soon" sumiu. Era a tela que o TCL Channel restante mostrava ao ser aberto, e não um ícone separado.
+- **O atalho do Movies & TV continua.** Ele leva para a aba "Loja" do próprio launcher do Google, ou seja, não vinha do `partnercustomizer`. A hipótese do agente estava errada nesse ponto.
+
+**Previsão da usuária para a etapa do launcher:**
+
+> Talvez só seja possível remover o atalho do Movies & TV na troca do launcher.
 
 ### Problema encontrado: a TV consome espaço sozinha
 
@@ -203,4 +210,31 @@ O agente investigou só com comandos de leitura. Saídas brutas: `saidas/disksta
 
 ### Resultado da etapa 2.3 (depois do teste)
 
-_(preencher)_
+**Previsão confirmada: o `com.tcl.ttvs` é importante e não foi removido.**
+
+O agente verificou com `dumpsys package com.tcl.ttvs` (só leitura) o que o pacote registra:
+
+- atualização do sistema: `SystemUpdateActivity`, `SystemUpdateService`, ações `com.tcl.ota` e `systemNetworkUpdate`;
+- restauração de fábrica: `com.tcl.RestoreFactory` e `CompleteRestoreFactory`;
+- atualização e instalação de apps da TCL: `versionUpdateApp.appstore`, `APPSTORE_INSTALL_APK`;
+- T-Cast, para controlar a TV pelo celular: `multiscreeninteractiontv`, `tcast...SoftKeyboard`;
+- Alexa (`alexa.core.AlexaService`) e coleta de dados de uso (`bi`).
+
+**Limpeza periódica:** como o `ttvs` fica, o agente criou o [`scripts/limpar-arquivos.ps1`](../scripts/limpar-arquivos.ps1).
+- Ele apaga os `*.tmp.apk` de `/sdcard/com.tcl.ttvs/download` e, com `-Downloads`, os `*.apk` de `/sdcard/Download`.
+- Tem modo `-Simular`. Apagar arquivos não dá para desfazer.
+- Os apps de limpeza para a TV foram descartados. No Android 11, um app só apaga a pasta de outro se receber acesso total ao armazenamento, e seria mais um app ocupando espaço e RAM.
+- Rodar o script do notebook quando o espaço cair é o suficiente. Se quiser, dá para agendar no Agendador de Tarefas do Windows, mas a TV precisa estar ligada na hora.
+- **Decisão da usuária:** sem limpeza periódica, nem por script nem por app. Por enquanto fica assim. O script continua no repositório, porque foi ele que fez a limpeza registrada aqui.
+
+**Execução:**
+
+| Passo | Livre em `/data` |
+|---|---|
+| Antes | 465 MB |
+| `limpar-arquivos.ps1 -Downloads`: simulação listou 16 arquivos, depois 16 apagados (11 da TCL, 5 de Download) | 737 MB |
+| `adb uninstall com.interactive.htviptv` → `Success` | **793 MB** |
+
+- Pacotes: 119 → 117 (o `partnercustomizer` e o HTV).
+- No dia, o espaço livre passou de 298 MB, antes da limpeza, para 793 MB.
+- O HTV foi desinstalado com `adb uninstall` direto, e não pela lista de limpeza. Se entrasse na lista, rodar a limpeza de novo removeria também a versão nova, depois de instalada.
