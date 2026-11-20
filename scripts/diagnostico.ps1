@@ -40,8 +40,14 @@ if ($Saida) {
     Set-Content -Path $Saida -Value "Diagnóstico gerado em $(Get-Date -Format s)" -Encoding utf8
 }
 
-& adb connect $alvo | Out-Null
-$estado = (& adb -s $alvo get-state) 2>$null
+# A primeira tentativa pode dar timeout (TV saindo do modo de espera ou
+# servidor do adb acabando de iniciar), então tenta até 3 vezes.
+$estado = ""
+for ($tentativa = 1; $tentativa -le 3 -and $estado -ne "device"; $tentativa++) {
+    & adb connect $alvo | Out-Null
+    $estado = (& adb -s $alvo get-state) 2>$null
+    if ($estado -ne "device" -and $tentativa -lt 3) { Start-Sleep -Seconds 3 }
+}
 if ($estado -ne "device") {
     Write-Error "TV não está pronta (estado: '$estado'). Confira se a depuração está ligada e se o aviso na TV foi aceito."
     exit 1

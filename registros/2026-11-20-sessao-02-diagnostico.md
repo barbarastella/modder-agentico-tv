@@ -38,14 +38,44 @@ Valores que o agente espera encontrar, escritos sem pesquisar e a partir do que 
 
 ### Resultado (depois do teste)
 
-_(preencher depois de rodar na TV)_
+**Previsão parcialmente confirmada.** Todos os dados foram coletados sem alterar a TV, mas houve um empecilho:
+
+- **1ª execução falhou:** o servidor do adb tinha acabado de iniciar e o `adb connect` deu timeout (erro 10060). O script desistia na primeira falha e encerrou com "TV não está pronta".
+- **Investigação:** a porta 5555 respondia (`Test-NetConnection`), e uma segunda tentativa manual de `adb connect` funcionou. Provável causa: a TV saindo do modo de espera ou o adb ainda subindo.
+- **Correção feita pelo agente:** o script passou a tentar conectar até 3 vezes, com 3 s de intervalo. Na 2ª execução, rodou até o fim.
+
+Dados obtidos:
+
+| Item | Resultado | Expectativa do agente |
+|---|---|---|
+| Sistema | TCL, modelo `Smart TV`, device `C06`, Android 11, SDK 30 | ✅ Acertou (só escreveu `Smart_TV` com sublinhado, como aparece no `adb devices`) |
+| Arquitetura | `armeabi-v7a` (lista: `armeabi-v7a,armeabi`) | ✅ Acertou |
+| RAM | Total **~918 MB**, disponível ~302 MB | ❌ Errou o total (esperava ~1,5 GB); ✅ disponível dentro da faixa |
+| Armazenamento | `/data` com **2,7 GB**, 2,3 GB usados, **333 MB livres** (88%) | ❌ Errou (esperava 4–5 GB, com 1–3 GB livres) |
+| Tela | `1280x720`, densidade `213` | ❌ Errou (esperava `1920x1080` / `320`) |
+| Launcher ativo | `com.google.android.tvlauncher/.MainActivity` | ✅ Acertou |
+| Candidatos a HOME | `tvlauncher` e `com.android.tv.settings/.system.FallbackHome` | ⚠️ Parcial: acertou o `tvlauncher`, errou o segundo candidato |
+| Pacotes | 129 no total: 127 de sistema, 2 de terceiros | ❌ Errou a faixa (esperava 150–250); ✅ acertou "poucos de terceiros" |
+| Pacotes relevantes | `tvrecommendations`, `youtube.tv`, `youtube.tvmusic`, `netflix.ninja`, `amazonvideo.livingroom`, `vending` e 31 pacotes `com.tcl.*` | ✅ Acertou |
+
+Observações importantes para as próximas etapas:
+
+- **Já existe um YouTube sem anúncios instalado:** `com.liskovsoft.smarttubetv.beta` (SmartTube beta). O outro app de terceiros é `com.interactive.htviptv`.
+- **Pouco espaço livre (333 MB)** e pouca RAM (~918 MB). Isso pesa na escolha do launcher alternativo: precisa ser leve.
+- A interface roda em 720p (`wm size`), mesmo que o painel seja de resolução maior.
 
 ## Uso de tokens
 
-_(preencher ao fim da etapa)_
+Medido pelo transcript da sessão do Claude Code (soma do campo `usage` por mensagem do modelo).
+
+| Atividade | Chamadas | Entrada (nova + cache criado) | Cache lido | Saída |
+|---|---:|---:|---:|---:|
+| Retomada, script, previsão e arquivo de resumo | 13 | ~32,6 mil | ~690 mil | ~10,5 mil |
+| Execução do diagnóstico, correção da conexão e registro do resultado | ~8 | ~5 mil | ~0,5 M | ~6 mil |
+| **Total parcial do dia** | **~21** | **~38 mil** | **~1,2 M** | **~16,5 mil** |
 
 ## Aceito / refeito / não delegado
 
-- **Aceito:** _(preencher)_
-- **Refeito:** _(preencher)_
-- **Não delegado:** _(preencher)_
+- **Aceito:** script de diagnóstico; correção das tentativas de conexão.
+- **Refeito:** a previsão passou a ser minha. O agente tinha escrito uma previsão própria, que virou "expectativa do agente". Também criei o [resumo de previsões e resultados](previsoes-e-resultados.md).
+- **Não delegado:** a previsão da etapa.
