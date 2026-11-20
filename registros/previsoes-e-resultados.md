@@ -59,3 +59,9 @@ O consumo de espaço ao longo do dia provavelmente vem desse updater.
 **Previsão:** A minha previsão é de que o Youtube será instalado e funcionará bem e corretamente. O Brasil TV pode acabar gerando algum problema, talvez, por não estar numa TV Box (não sei se isso é um problema real). Ou o agente pode acabar se recusando a instalar, talvez. Veremos!
 
 **Resultado:** O YouTube se confirmou: o SmartTube instalou de primeira e funciona. Na primeira abertura, mostrou "fixing dns" e reabriu sozinho; depois disso, os vídeos tocam normalmente. O agente não se recusou a instalar o Brasil TV. A instalação só travou uma vez, depois do aviso do Play Protect, e deu certo na segunda tentativa. **O Brasil TV deu problema, como previsto:** ele pede um código de ativação do aparelho e não consigo entrar na minha conta. A TV box geralmente vem com o app instalado e ativado de fábrica; instalado por fora, não funciona. Desisti do IPTV, porque o YouTube basta, e o Brasil TV foi desinstalado. A TV ficou com 603 MB livres e só um app de terceiros (o SmartTube).
+
+## 3. Launcher — 2026-11-20 ([sessão 03](2026-11-20-sessao-03-launcher.md))
+
+**Previsão:** Prevejo que precisaremos buscar na internet um novo launcher, em vez de apenas alterar a interface do launcher existente. Espero que, dessa forma, muitos dos pacotes instalados que são dependentes do launcher atual também possam ser removidos, liberando ainda mais armazenamento. Espero poder manter a PlayStore como loja oficial e login com minha conta do Google, sem causar problemas.
+
+**Resultado:** _(preencher depois do teste)_
