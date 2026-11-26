@@ -3,3 +3,10 @@ saidas/
 
 # APKs para instalação
 apks/
+
+# Enunciado do trabalho (cópia local, não vai para o repositório)
+enunciado.html
+
+# Fontes e arquivos auxiliares do LaTeX do artigo
+artigo/*
+!artigo/*.pdf
