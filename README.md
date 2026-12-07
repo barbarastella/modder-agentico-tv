@@ -2,6 +2,8 @@
 
 Este repositório acompanha a idealização e implementação do trabalho final da disciplina de Programação Agêntica, professor Me. Elder Bernardi.
 
+> **Artigo final:** [artigo/artigo.pdf](artigo/artigo.pdf).
+
 ## 🔘 Proposta
 
 1. **Curiosidade**: Como um agente de IA se sai escrevendo scripts de provisionamento e alteração de sistema via ADB para Android TV? Consigo delegar a ele a orquestração de permissões e a pesquisa de comandos sem que ele alucine?
